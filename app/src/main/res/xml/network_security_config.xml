@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Why cleartext is permitted:
+    The phone app serves local media over plain HTTP from an address such as
+    http://192.168.1.10:8090/video.mp4. Network Security Config can only list host names, not
+    IP ranges, and the phone's LAN address is unknown at build time, so cleartext cannot be scoped
+    to "local network" here.
+
+    The restriction is enforced in code instead: MediaUrlValidator only accepts plain http for
+    private / link-local / *.local hosts (public internet media must use https unless the user
+    explicitly enables "Allow HTTP internet media" in Settings), and rejects every non-http(s)
+    scheme. Only system CAs are trusted for https.
+-->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config
+        cleartextTrafficPermitted="true"
+        tools:ignore="InsecureBaseConfiguration">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

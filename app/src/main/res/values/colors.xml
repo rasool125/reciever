@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="receiver_background">#FF07070C</color>
+    <color name="receiver_accent">#FF8B5CF6</color>
+</resources>
